@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Science Test Review: Electricity!</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .app { max-width: 780px; width: 100%; margin: 0 auto; }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      animation: slideUp 0.35s ease;
+      margin-bottom: 16px;
+    }
+    .card-center { text-align: center; }
+
+    /* Typography */
+    h1 { font-size: 2.2em; color: #4a3f8a; margin-bottom: 8px; }
+    h2 { font-size: 1.5em; color: #5b4db5; margin-bottom: 14px; }
+    h3 { color: #5b4db5; margin-bottom: 8px; font-size: 1.1em; }
+    .subtitle { color: #666; font-size: 1.1em; line-height: 1.5; margin: 8px 0; }
+    .bolt-icon { font-size: 3.5em; margin-bottom: 8px; }
+
+    /* Buttons */
+    .btn {
+      padding: 14px 30px; font-size: 1.05em; border: none; border-radius: 14px;
+      cursor: pointer; font-weight: 600; transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+    .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+    .btn-secondary { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; }
+    .btn-success { background: linear-gradient(135deg, #43e97b, #38f9d7); color: #1a5c3a; }
+    .btn-outline { background: white; color: #5b4db5; border: 2px solid #5b4db5; }
+    .btn-danger { background: #fde8eb; color: #c0392b; border: 2px solid #e74c3c; }
+    .btn-sm { padding: 8px 18px; font-size: 0.9em; }
+    .btn-full { width: 100%; }
+    .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+    /* Progress Ring */
+    .ring-container { position: relative; width: 120px; height: 120px; margin: 0 auto 12px; }
+    .ring-container svg { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: #e0ddf5; stroke-width: 10; }
+    .ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+    .ring-text {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 1.6em; font-weight: 800; color: #4a3f8a;
+    }
+
+    /* Streak badges */
+    .streak-bar {
+      display: flex; gap: 6px; justify-content: center; align-items: center; margin: 12px 0;
+    }
+    .streak-dot {
+      width: 32px; height: 32px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 0.85em; font-weight: 700;
+    }
+    .streak-dot.perfect { background: #43e97b; color: white; }
+    .streak-dot.fail { background: #f5576c; color: white; }
+    .streak-dot.empty { background: #e0ddf5; color: #aaa; }
+    .streak-dot.current { box-shadow: 0 0 0 3px #667eea; }
+    .streak-label { font-size: 0.85em; color: #888; margin-top: 4px; text-align: center; }
+
+    /* History table */
+    .history-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .history-table th {
+      text-align: left; padding: 8px 12px; background: #f0edff; color: #5b4db5;
+      font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .history-table td { padding: 10px 12px; border-bottom: 1px solid #f0edff; font-size: 0.95em; color: #444; }
+    .history-table tr:last-child td { border-bottom: none; }
+    .score-pill {
+      display: inline-block; padding: 3px 12px; border-radius: 20px; font-weight: 700; font-size: 0.9em;
+    }
+    .score-pill.perfect { background: #e8fdf0; color: #1a5c3a; }
+    .score-pill.good { background: #fff8e1; color: #e67e22; }
+    .score-pill.needs-work { background: #fde8eb; color: #c0392b; }
+
+    /* Locked overlay */
+    .locked-section {
+      position: relative; background: #f8f7ff; border: 2px dashed #d0cde5;
+      border-radius: 16px; padding: 30px; text-align: center; margin-top: 16px;
+    }
+    .locked-section .lock-icon { font-size: 2.5em; margin-bottom: 8px; }
+    .locked-section p { color: #888; font-size: 1em; }
+
+    /* Unlocked glow */
+    .unlocked-section {
+      background: linear-gradient(135deg, #e8fdf0, #f0edff);
+      border: 2px solid #43e97b; border-radius: 16px; padding: 30px;
+      text-align: center; margin-top: 16px; animation: glowPulse 2s ease infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 10px rgba(67,233,123,0.2); }
+      50% { box-shadow: 0 0 25px rgba(67,233,123,0.4); }
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      background: rgba(255,255,255,0.3); border-radius: 20px; height: 14px;
+      margin-bottom: 16px; overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; background: linear-gradient(90deg, #43e97b, #38f9d7);
+      border-radius: 20px; transition: width 0.4s ease;
+    }
+
+    /* Quiz header */
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; color: white; font-weight: 600; font-size: 0.95em;
+    }
+    .quiz-header .score-display {
+      background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px;
+    }
+
+    /* Question styling */
+    .question-category {
+      display: inline-block; background: #f0edff; color: #5b4db5;
+      padding: 4px 14px; border-radius: 20px; font-size: 0.82em;
+      font-weight: 600; margin-bottom: 12px;
+    }
+    .question-type-badge {
+      display: inline-block; background: #fff3e0; color: #e67e22;
+      padding: 4px 12px; border-radius: 20px; font-size: 0.78em;
+      font-weight: 600; margin-left: 8px;
+    }
+    .question-text { font-size: 1.22em; color: #333; margin-bottom: 22px; line-height: 1.5; }
+
+    /* MC Options */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      padding: 15px 20px; background: #f8f7ff; border: 2px solid #e0ddf5;
+      border-radius: 14px; font-size: 1.02em; cursor: pointer; text-align: left;
+      transition: all 0.2s; color: #333;
+    }
+    .option-btn:hover:not(.disabled) { border-color: #667eea; background: #edeaff; }
+    .option-btn.correct { border-color: #43e97b; background: #e8fdf0; color: #1a5c3a; }
+    .option-btn.incorrect { border-color: #f5576c; background: #fde8eb; color: #8b1a2b; }
+    .option-btn.show-correct { border-color: #43e97b; background: #e8fdf0; }
+    .option-btn.disabled { cursor: default; }
+
+    /* TF Buttons */
+    .tf-buttons { display: flex; gap: 16px; justify-content: center; }
+    .tf-btn {
+      padding: 18px 48px; font-size: 1.15em; font-weight: 700;
+      border: 3px solid #e0ddf5; border-radius: 16px; cursor: pointer;
+      background: #f8f7ff; transition: all 0.2s; color: #333;
+    }
+    .tf-btn:hover:not(.disabled) { border-color: #667eea; background: #edeaff; }
+    .tf-btn.correct { border-color: #43e97b; background: #e8fdf0; color: #1a5c3a; }
+    .tf-btn.incorrect { border-color: #f5576c; background: #fde8eb; color: #8b1a2b; }
+    .tf-btn.show-correct { border-color: #43e97b; background: #e8fdf0; }
+
+    /* Fill blank */
+    .fill-blank-area { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .fill-input {
+      flex: 1; min-width: 180px; padding: 14px 18px; font-size: 1.1em;
+      border: 2px solid #e0ddf5; border-radius: 14px; outline: none; transition: border-color 0.2s;
+    }
+    .fill-input:focus { border-color: #667eea; }
+    .fill-input.correct { border-color: #43e97b; background: #e8fdf0; }
+    .fill-input.incorrect { border-color: #f5576c; background: #fde8eb; }
+
+    /* Matching */
+    .matching-area { display: flex; flex-direction: column; gap: 12px; }
+    .match-row { display: flex; align-items: center; gap: 12px; }
+    .match-term {
+      flex: 1; background: #f0edff; padding: 12px 16px; border-radius: 12px;
+      font-weight: 600; color: #5b4db5; text-align: right; font-size: 0.95em;
+    }
+    .match-arrow { color: #aaa; font-size: 1.2em; }
+    .match-select {
+      flex: 1.2; padding: 12px 14px; font-size: 0.95em; border: 2px solid #e0ddf5;
+      border-radius: 12px; background: #f8f7ff; cursor: pointer; outline: none;
+    }
+    .match-select:focus { border-color: #667eea; }
+    .match-select.correct { border-color: #43e97b; background: #e8fdf0; }
+    .match-select.incorrect { border-color: #f5576c; background: #fde8eb; }
+
+    /* Feedback */
+    .feedback {
+      margin-top: 18px; padding: 14px 18px; border-radius: 14px;
+      font-size: 0.95em; line-height: 1.5; animation: fadeIn 0.3s ease;
+    }
+    .feedback.correct-fb { background: #e8fdf0; border: 2px solid #43e97b; color: #1a5c3a; }
+    .feedback.incorrect-fb { background: #fde8eb; border: 2px solid #f5576c; color: #8b1a2b; }
+
+    /* Results */
+    .score-big {
+      font-size: 3.5em; font-weight: 800; margin: 10px 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .score-message { font-size: 1.1em; color: #666; margin-bottom: 20px; }
+
+    .result-item {
+      padding: 10px 14px; border-radius: 12px; margin-bottom: 6px;
+      font-size: 0.92em; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .result-item.was-correct { background: #e8fdf0; color: #1a5c3a; }
+    .result-item.was-incorrect { background: #fde8eb; color: #8b1a2b; }
+    .result-item .r-icon { font-size: 1.1em; flex-shrink: 0; }
+    .result-item .r-detail { flex: 1; }
+    .result-item .correct-ans { font-weight: 600; display: block; margin-top: 3px; }
+
+    /* Flashcard */
+    .flashcard {
+      background: white; border-radius: 20px; padding: 50px 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12); text-align: center;
+      cursor: pointer; min-height: 220px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; transition: transform 0.15s; margin-bottom: 16px;
+    }
+    .flashcard:hover { transform: scale(1.01); }
+    .flashcard .card-label { font-size: 0.82em; color: #999; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+    .flashcard .card-content { font-size: 1.35em; color: #333; line-height: 1.5; }
+    .flashcard .tap-hint { margin-top: 18px; font-size: 0.82em; color: #bbb; }
+
+    /* Study */
+    .study-card h3 { color: #764ba2; margin: 14px 0 6px; font-size: 1.1em; }
+    .study-card p, .study-card li { color: #444; line-height: 1.6; font-size: 1.02em; }
+    .study-card ul { padding-left: 22px; }
+    .study-card li { margin: 5px 0; }
+
+    /* Topic weak areas */
+    .topic-bar-container { margin: 6px 0; }
+    .topic-bar-label { display: flex; justify-content: space-between; font-size: 0.88em; color: #555; margin-bottom: 3px; }
+    .topic-bar-track { background: #e0ddf5; border-radius: 8px; height: 10px; overflow: hidden; }
+    .topic-bar-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
+    .topic-bar-fill.high { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+    .topic-bar-fill.med { background: linear-gradient(90deg, #ffd700, #f6e05e); }
+    .topic-bar-fill.low { background: linear-gradient(90deg, #f5576c, #ff8a80); }
+
+    /* Misc */
+    .nav-row {
+      display: flex; justify-content: space-between; align-items: center;
+      color: white; font-weight: 600; margin-bottom: 14px;
+    }
+    .divider { border: none; border-top: 2px solid #f0edff; margin: 20px 0; }
+    .text-muted { color: #999; font-size: 0.9em; }
+    .mt-12 { margin-top: 12px; }
+    .mt-20 { margin-top: 20px; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    #confetti-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 999;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 1.7em; }
+      .question-text { font-size: 1.08em; }
+      .tf-btn { padding: 14px 32px; }
+      .match-row { flex-direction: column; gap: 6px; }
+      .match-term { text-align: left; }
+      .match-arrow { display: none; }
+      .history-table th, .history-table td { padding: 6px 8px; font-size: 0.85em; }
+    }
+  </style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="app" id="app"></div>
+
+<script>
+// =============================================================
+// QUESTION BANK — every answer fact-checked against the notes
+// =============================================================
+const ALL_QUESTIONS = [
+  // ---- WHAT IS ELECTRICITY (8 questions) ----
+  {
+    id:"elec1", topic:"What is Electricity?", type:"mc",
+    q:"What is electricity?",
+    opts:["A type of matter that creates heat","A form of energy that results from charged particles","The movement of protons through a wire","A force created by magnets"],
+    ans:1, explain:"Electricity is a form of energy that results from charged particles, which can be carried by wires."
+  },
+  {
+    id:"elec2", topic:"What is Electricity?", type:"mc",
+    q:"What are the smallest particles that exist?",
+    opts:["Molecules","Electrons","Atoms","Cells"],
+    ans:2, explain:"The smallest particles that exist are atoms. Atoms consist of a nucleus, protons, neutrons, and electrons."
+  },
+  {
+    id:"elec3", topic:"What is Electricity?", type:"tf",
+    q:"An electrical charge is produced when an atom gains or loses an electron.",
+    ans:true, explain:"Correct! An electrical charge is produced when an atom gains or loses an electron."
+  },
+  {
+    id:"elec4", topic:"What is Electricity?", type:"tf",
+    q:"A positive charge is created when there are more electrons than protons.",
+    ans:false, explain:"False! A positive charge is created when there are more protons than electrons. A negative charge is created when there are more electrons than protons."
+  },
+  {
+    id:"elec5", topic:"What is Electricity?", type:"fill",
+    q:"An atom can gain or lose electrons through friction or rubbing together, which is called _______ electricity.",
+    accept:["static"], explain:"Static electricity is created when atoms gain or lose electrons through friction or rubbing together."
+  },
+  {
+    id:"elec6", topic:"What is Electricity?", type:"mc",
+    q:"What creates a negative charge?",
+    opts:["More protons than electrons","More neutrons than protons","More electrons than protons","Equal protons and electrons"],
+    ans:2, explain:"A negative charge is created when there are more electrons than protons."
+  },
+  {
+    id:"elec7", topic:"What is Electricity?", type:"fill",
+    q:"Electrical charges can be moved in a stream through conducting materials, which is called _______ electricity.",
+    accept:["current"], explain:"Current electricity is when electrical charges are moved in a stream or path through conducting materials."
+  },
+  {
+    id:"elec8", topic:"What is Electricity?", type:"match",
+    q:"Match each part of an atom to its description:",
+    pairs:[
+      {term:"Nucleus", match:"The center of the atom"},
+      {term:"Proton", match:"A positively charged particle"},
+      {term:"Neutron", match:"A particle with no charge"},
+      {term:"Electron", match:"A negatively charged particle that orbits the nucleus"}
+    ],
+    explain:"Atoms consist of a nucleus (center), protons (positive), neutrons (no charge), and electrons (negative) that orbit the nucleus."
+  },
+
+  // ---- ELECTRICAL CIRCUITS (6 questions) ----
+  {
+    id:"circ1", topic:"Electrical Circuits", type:"mc",
+    q:"What does every circuit need?",
+    opts:["A switch","A power source","A resistor","A fuse"],
+    ans:1, explain:"Every circuit needs a power source (such as a battery or power outlet) which provides energy to the electrons."
+  },
+  {
+    id:"circ2", topic:"Electrical Circuits", type:"tf",
+    q:"An electrical circuit is a loop in which an electrical current flows.",
+    ans:true, explain:"Correct! An electrical circuit is the loop in which an electrical current flows."
+  },
+  {
+    id:"circ3", topic:"Electrical Circuits", type:"fill",
+    q:"The _______ is the thing in the circuit that is using the electricity.",
+    accept:["load"], explain:"The load is the thing in the circuit that is using the electricity. An example of a load could be a lightbulb, toaster, or blender."
+  },
+  {
+    id:"circ4", topic:"Electrical Circuits", type:"mc",
+    q:"Which of these is an example of a power source?",
+    opts:["A lightbulb","A copper wire","A battery","A toaster"],
+    ans:2, explain:"The power source is where the energy in the circuit comes from. A battery is an example of a power source."
+  },
+  {
+    id:"circ5", topic:"Electrical Circuits", type:"match",
+    q:"Match each circuit component to its description:",
+    pairs:[
+      {term:"Power Source", match:"Where the energy in the circuit comes from"},
+      {term:"Load", match:"The thing in the circuit that uses the electricity"},
+      {term:"Conductor", match:"The material that connects the power source to the load and back"}
+    ],
+    explain:"A simple circuit has three basic components: a power source, a load, and a conductor."
+  },
+  {
+    id:"circ6", topic:"Electrical Circuits", type:"mc",
+    q:"What is the role of the conductor in a circuit?",
+    opts:["To store electricity","To use the electricity","To connect the power source to the load and back","To stop the flow of electricity"],
+    ans:2, explain:"The conductor is the material that is used to connect the power source to the load and the load back to the power source again."
+  },
+
+  // ---- TYPES OF CIRCUITS (6 questions) ----
+  {
+    id:"type1", topic:"Types of Circuits", type:"mc",
+    q:"What are the two basic types of circuits?",
+    opts:["Open and closed","Simple and complex","Series and parallel","AC and DC"],
+    ans:2, explain:"There are two basic types of circuits: series and parallel."
+  },
+  {
+    id:"type2", topic:"Types of Circuits", type:"tf",
+    q:"A series circuit has multiple paths for electrons to flow through.",
+    ans:false, explain:"False! A series circuit has only ONE path that the electrons flow through. There are no branches in the path."
+  },
+  {
+    id:"type3", topic:"Types of Circuits", type:"mc",
+    q:"What happens in a series circuit if one light burns out?",
+    opts:["Only that light goes out","The other lights get brighter","The entire strand will not work","The circuit switches to parallel"],
+    ans:2, explain:"In a series circuit, if there is a break in the path, the circuit will not work. If one of the lights does not work, the entire strand will not work."
+  },
+  {
+    id:"type4", topic:"Types of Circuits", type:"tf",
+    q:"The electricity in a house runs on a parallel circuit.",
+    ans:true, explain:"Correct! The electricity in a house runs on a parallel circuit. If one light bulb burns out, the rest of the electricity in the house still works."
+  },
+  {
+    id:"type5", topic:"Types of Circuits", type:"fill",
+    q:"A _______ circuit has more than one load and multiple paths for electrons.",
+    accept:["parallel"], explain:"A parallel circuit has more than one load and has multiple paths. The electrons can travel from one end of the cell to another through various branches."
+  },
+  {
+    id:"type6", topic:"Types of Circuits", type:"mc",
+    q:"What is an example of a series circuit?",
+    opts:["The electricity in a house","A strand of holiday lights","A car's electrical system","A power grid"],
+    ans:1, explain:"A strand of holiday lights is an example of a series circuit. If one of the lights does not work, the entire strand will not work."
+  },
+
+  // ---- CONDUCTORS, RESISTORS, AND INSULATORS (7 questions) ----
+  {
+    id:"cri1", topic:"Conductors, Resistors, and Insulators", type:"mc",
+    q:"What is an electrical conductor?",
+    opts:["A material that stops electricity","A material which electricity can flow through","A material that stores electricity","A material that creates electricity"],
+    ans:1, explain:"An electrical conductor is a material which electricity can flow through. Electrical conductors are used as wires in circuits to carry an electrical current."
+  },
+  {
+    id:"cri2", topic:"Conductors, Resistors, and Insulators", type:"tf",
+    q:"Most metals are conductors.",
+    ans:true, explain:"Correct! Most metals are conductors. Copper and iron are both metals that are good conductors."
+  },
+  {
+    id:"cri3", topic:"Conductors, Resistors, and Insulators", type:"mc",
+    q:"Which element is the most conductive?",
+    opts:["Copper","Gold","Iron","Silver"],
+    ans:3, explain:"Silver is the most conductive element."
+  },
+  {
+    id:"cri4", topic:"Conductors, Resistors, and Insulators", type:"fill",
+    q:"Materials that make it difficult for electricity to flow through them are called _______.",
+    accept:["resistors"], explain:"Some materials have properties that make it difficult for electricity to flow through them. These materials are called resistors. Steel and carbon are examples of resistors."
+  },
+  {
+    id:"cri5", topic:"Conductors, Resistors, and Insulators", type:"tf",
+    q:"Plastic, rubber, ceramics, and glass are all examples of good conductors.",
+    ans:false, explain:"False! Plastic, rubber, ceramics, and glass are all examples of good insulators, not conductors. Insulators completely stop an electrical flow."
+  },
+  {
+    id:"cri6", topic:"Conductors, Resistors, and Insulators", type:"match",
+    q:"Match each material type to its description:",
+    pairs:[
+      {term:"Conductor", match:"A material which electricity can flow through easily"},
+      {term:"Resistor", match:"A material that makes it difficult for electricity to flow"},
+      {term:"Insulator", match:"A material that completely stops an electrical flow"}
+    ],
+    explain:"Conductors allow electricity to flow, resistors make it difficult, and insulators completely stop it."
+  },
+  {
+    id:"cri7", topic:"Conductors, Resistors, and Insulators", type:"mc",
+    q:"Why are electrical wires covered with insulating material?",
+    opts:["To make the wire stronger","To make the wire more conductive","To prevent electricity from leaving the wire","To make the wire lighter"],
+    ans:2, explain:"Electrical wires are covered with an insulating material to prevent electricity from leaving the wire."
+  },
+
+  // ---- GENERATING ELECTRICITY (7 questions) ----
+  {
+    id:"gen1", topic:"Generating Electricity", type:"mc",
+    q:"What does hydro generation use to generate electricity?",
+    opts:["Wind","Sunlight","Flowing water","Natural gas"],
+    ans:2, explain:"Hydro generation uses the power of flowing water to generate electricity."
+  },
+  {
+    id:"gen2", topic:"Generating Electricity", type:"tf",
+    q:"Nuclear generation uses nuclear fission to generate steam, which turns a turbine.",
+    ans:true, explain:"Correct! Nuclear generation uses the power of nuclear fission to generate steam, which turns a turbine to generate electricity."
+  },
+  {
+    id:"gen3", topic:"Generating Electricity", type:"fill",
+    q:"_______ gas is a fossil fuel found underground that emits less carbon dioxide than coal when burned.",
+    accept:["natural"], explain:"Natural gas is a fossil fuel found underground. It emits less carbon dioxide than coal when burned."
+  },
+  {
+    id:"gen4", topic:"Generating Electricity", type:"mc",
+    q:"What is biomass energy?",
+    opts:["Energy from the sun","Burning organic materials to produce steam that turns a turbine","Energy from underground heat","Energy from flowing water"],
+    ans:1, explain:"Biomass involves burning organic materials to produce steam, which turns a turbine to make electricity."
+  },
+  {
+    id:"gen5", topic:"Generating Electricity", type:"match",
+    q:"Match each energy source to its description:",
+    pairs:[
+      {term:"Hydro", match:"Uses the power of flowing water"},
+      {term:"Nuclear", match:"Uses nuclear fission to generate steam"},
+      {term:"Coal", match:"A fossil fuel that is burned for energy"},
+      {term:"Solar", match:"Converts the Sun's light and heat into electricity"}
+    ],
+    explain:"There are many different forms of electrical generation, each using different energy sources."
+  },
+  {
+    id:"gen6", topic:"Generating Electricity", type:"tf",
+    q:"Coal is a renewable energy source.",
+    ans:false, explain:"False! Coal is a fossil fuel, not a renewable energy source. It is an inexpensive energy source that is burned for energy."
+  },
+  {
+    id:"gen7", topic:"Generating Electricity", type:"mc",
+    q:"What does geothermal generation use to produce energy?",
+    opts:["Wind power","The internal heat from the earth's crust","Ocean waves","Burning wood"],
+    ans:1, explain:"Geothermal generation uses the internal heat from the earth's crust to produce energy."
+  },
+
+  // ---- RENEWABLE ENERGY (5 questions) ----
+  {
+    id:"ren1", topic:"Renewable Energy", type:"mc",
+    q:"What is renewable energy?",
+    opts:["Energy that can only be used once","Energy from fossil fuels","Energy from a source that can be used more than once because it is replaced naturally","Energy that is very expensive"],
+    ans:2, explain:"Renewable energy comes from a source that can be used more than once because it is replaced naturally."
+  },
+  {
+    id:"ren2", topic:"Renewable Energy", type:"tf",
+    q:"Examples of renewable resources include oxygen, water, the Sun, and wood from trees.",
+    ans:true, explain:"Correct! Renewable resources are things that can be used more than once because they are replaced naturally. Examples include oxygen, water, the Sun, and wood from trees."
+  },
+  {
+    id:"ren3", topic:"Renewable Energy", type:"fill",
+    q:"_______ energy converts the Sun's light and heat into electricity.",
+    accept:["solar"], explain:"Solar energy uses the energy from the Sun, collected by solar panels, to generate electricity."
+  },
+  {
+    id:"ren4", topic:"Renewable Energy", type:"mc",
+    q:"What were windmills historically used for?",
+    opts:["Generating electricity for cities","Crushing grain and pumping water","Heating homes","Making paper"],
+    ans:1, explain:"Historically, wind energy was used to power windmills. Windmills were used to crush grain and pump water."
+  },
+  {
+    id:"ren5", topic:"Renewable Energy", type:"mc",
+    q:"How can hydro energy be generated?",
+    opts:["From burning water","From ocean temperatures","From waterfalls or built dams","From boiling water with gas"],
+    ans:2, explain:"Hydro energy or hydropower involves converting the flow of water into electricity. Electricity can be generated from waterfalls or built dams."
+  }
+];
+
+// Topics for balanced selection
+const TOPICS = [
+  "What is Electricity?",
+  "Electrical Circuits",
+  "Types of Circuits",
+  "Conductors, Resistors, and Insulators",
+  "Generating Electricity",
+  "Renewable Energy"
+];
+
+// Flashcards
+const FLASHCARDS = [
+  {front:"What is electricity?", back:"Electricity is a form of energy that results from charged particles, which can be carried by wires."},
+  {front:"What are the smallest particles that exist?", back:"Atoms. They consist of a nucleus, protons, neutrons, and electrons."},
+  {front:"How is an electrical charge produced?", back:"When an atom gains or loses an electron."},
+  {front:"What is static electricity?", back:"When atoms gain or lose electrons through friction or rubbing together."},
+  {front:"What creates a positive charge?", back:"More protons than electrons."},
+  {front:"What creates a negative charge?", back:"More electrons than protons."},
+  {front:"What is current electricity?", back:"Electrical charges moved in a stream or path through conducting materials."},
+  {front:"What is an electrical circuit?", back:"A loop in which an electrical current flows."},
+  {front:"What are the three basic components of a circuit?", back:"Power Source (provides energy), Load (uses electricity), and Conductor (connects them)."},
+  {front:"What is a power source?", back:"Where the energy in the circuit comes from. Example: a battery."},
+  {front:"What is a load?", back:"The thing in the circuit that is using the electricity. Examples: lightbulb, toaster, blender."},
+  {front:"What is a conductor in a circuit?", back:"The material that connects the power source to the load and the load back to the power source."},
+  {front:"What is a series circuit?", back:"A circuit with more than one load but only ONE path for electrons. If one part breaks, the whole circuit stops working (e.g., holiday lights)."},
+  {front:"What is a parallel circuit?", back:"A circuit with more than one load and MULTIPLE paths. If one part breaks, the rest still works (e.g., house electricity)."},
+  {front:"What is an electrical conductor?", back:"A material which electricity can flow through. Most metals are conductors. Silver is the most conductive element."},
+  {front:"What are resistors?", back:"Materials that make it difficult for electricity to flow through them. Examples: steel and carbon."},
+  {front:"What are insulators?", back:"Materials that completely stop an electrical flow. Examples: plastic, rubber, ceramics, and glass."},
+  {front:"Name some ways electricity is generated.", back:"Hydro (water), Nuclear (fission), Natural Gas, Coal, Biomass (organic materials), Wind, Solar (sun), and Geothermal (earth's heat)."},
+  {front:"What is renewable energy?", back:"Energy from a source that can be used more than once because it is replaced naturally. Examples: solar, wind, hydro, oxygen, water, sun, wood."},
+  {front:"What is solar energy?", back:"Energy from the Sun, collected by solar panels, used for heating, lighting, and generating electricity."},
+  {front:"What is wind energy?", back:"Uses wind to turn turbines and electrical generators. Historically used to power windmills for crushing grain and pumping water."},
+  {front:"What is hydro energy?", back:"Converts the flow of water into electricity. Can be generated from waterfalls or built dams."},
+  {front:"What is geothermal energy?", back:"Uses the internal heat from the earth's crust to produce energy."},
+  {front:"Is natural gas renewable or nonrenewable?", back:"Nonrenewable. Natural gas is a fossil fuel found underground."}
+];
+
+// Study sections
+const STUDY_SECTIONS = [
+  {title:"What is Electricity?", html:`
+    <p><strong>Electricity</strong> is a form of energy that results from charged particles, which can be carried by wires.</p>
+    <h3>Atoms</h3>
+    <ul>
+      <li>The smallest particles that exist are <strong>atoms</strong>.</li>
+      <li>Atoms consist of a <strong>nucleus</strong>, <strong>protons</strong>, <strong>neutrons</strong>, and <strong>electrons</strong>.</li>
+    </ul>
+    <h3>Electrical Charges</h3>
+    <ul>
+      <li>An electrical charge is produced when an atom <strong>gains or loses an electron</strong>.</li>
+      <li><strong>Positive charge</strong> = more protons than electrons.</li>
+      <li><strong>Negative charge</strong> = more electrons than protons.</li>
+      <li><strong>Static electricity</strong> = gaining/losing electrons through friction or rubbing.</li>
+      <li><strong>Current electricity</strong> = charges moved in a stream through conducting materials.</li>
+    </ul>`},
+  {title:"Electrical Circuits", html:`
+    <p>An <strong>electrical circuit</strong> is a loop in which an electrical current flows.</p>
+    <p>Every circuit needs a <strong>power source</strong> (like a battery) which provides energy to the electrons.</p>
+    <h3>Three Basic Components</h3>
+    <ul>
+      <li><strong>Power Source:</strong> Where the energy comes from. Example: a battery.</li>
+      <li><strong>Load:</strong> The thing using the electricity. Examples: lightbulb, toaster, blender.</li>
+      <li><strong>Conductor:</strong> The material connecting the power source to the load and back again.</li>
+    </ul>
+    <p>The electrons flow from the power source through the wires to the device and make it work.</p>`},
+  {title:"Types of Circuits", html:`
+    <p>There are two basic types of circuits: <strong>series</strong> and <strong>parallel</strong>.</p>
+    <h3>Series Circuit</h3>
+    <ul>
+      <li>Has more than one load, but <strong>only one path</strong> for electrons.</li>
+      <li>No branches in the path.</li>
+      <li>If there is a break, the <strong>entire circuit stops working</strong>.</li>
+      <li>Example: a strand of <strong>holiday lights</strong> — if one goes out, they all go out.</li>
+    </ul>
+    <h3>Parallel Circuit</h3>
+    <ul>
+      <li>Has more than one load and <strong>multiple paths</strong>.</li>
+      <li>Electrons can travel through various branches.</li>
+      <li>If one part breaks, the <strong>rest still works</strong>.</li>
+      <li>Example: <strong>house electricity</strong> — if one bulb burns out, the rest still work.</li>
+    </ul>`},
+  {title:"Conductors, Resistors, and Insulators", html:`
+    <h3>Conductors</h3>
+    <ul>
+      <li>A material which electricity <strong>can flow through</strong>.</li>
+      <li>Most <strong>metals</strong> are conductors (copper, iron).</li>
+      <li><strong>Silver</strong> is the most conductive element.</li>
+      <li>Water is also a good conductor (especially with high mineral content).</li>
+    </ul>
+    <h3>Resistors</h3>
+    <ul>
+      <li>Materials that make it <strong>difficult</strong> for electricity to flow.</li>
+      <li>Examples: <strong>steel</strong> and <strong>carbon</strong>.</li>
+    </ul>
+    <h3>Insulators</h3>
+    <ul>
+      <li>Materials that <strong>completely stop</strong> an electrical flow.</li>
+      <li>Wires are covered with insulating material to prevent electricity from leaving.</li>
+      <li>Examples: <strong>plastic, rubber, ceramics, and glass</strong>.</li>
+    </ul>`},
+  {title:"Generating Electricity", html:`
+    <p>There are many forms of electrical generation:</p>
+    <ul>
+      <li><strong>Hydro:</strong> Uses the power of flowing water.</li>
+      <li><strong>Nuclear:</strong> Uses nuclear fission to generate steam, which turns a turbine.</li>
+      <li><strong>Natural Gas:</strong> A fossil fuel found underground. Emits less CO2 than coal.</li>
+      <li><strong>Coal:</strong> An inexpensive fossil fuel that is burned for energy.</li>
+      <li><strong>Biomass:</strong> Burns organic materials to produce steam, turning a turbine.</li>
+      <li><strong>Wind:</strong> Uses wind to turn a turbine.</li>
+      <li><strong>Solar:</strong> Converts the Sun's light and heat into electricity.</li>
+      <li><strong>Geothermal:</strong> Uses internal heat from the earth's crust.</li>
+    </ul>`},
+  {title:"Renewable Energy", html:`
+    <p><strong>Renewable energy</strong> comes from a source that can be used more than once because it is replaced naturally.</p>
+    <p>Examples of renewable resources: oxygen, water, the Sun, and wood from trees.</p>
+    <h3>Types of Renewable Energy</h3>
+    <ul>
+      <li><strong>Solar:</strong> Energy from the Sun, collected by solar panels. Used for heating, lighting, and electricity.</li>
+      <li><strong>Wind:</strong> Wind turbines and electrical generators. Historically, windmills crushed grain and pumped water.</li>
+      <li><strong>Hydro:</strong> Converts flow of water into electricity. Generated from waterfalls or built dams.</li>
+    </ul>`}
+];
+
+// =============================================================
+// PERSISTENCE — localStorage
+// =============================================================
+const STORAGE_KEY = "electricity_quiz_progress_v2";
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { practice: [], fullTest: [], unlocked: false };
+}
+function saveProgress(prog) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(prog));
+}
+function clearProgress() {
+  localStorage.removeItem(STORAGE_KEY);
+}
+
+const STREAK_NEEDED = 3; // consecutive 100% practice quizzes to unlock full test
+
+function getStreak(practice) {
+  let streak = 0;
+  for (let i = practice.length - 1; i >= 0; i--) {
+    if (practice[i].score === practice[i].total) streak++;
+    else break;
+  }
+  return streak;
+}
+
+// =============================================================
+// QUIZ BUILDER — balanced 10-question practice quiz
+// =============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildPracticeQuiz() {
+  const byTopic = {};
+  ALL_QUESTIONS.forEach(q => {
+    if (!byTopic[q.topic]) byTopic[q.topic] = [];
+    byTopic[q.topic].push(q);
+  });
+
+  const picked = [];
+  const topicKeys = Object.keys(byTopic);
+
+  topicKeys.forEach(t => {
+    const pool = shuffle(byTopic[t]);
+    picked.push(pool[0]);
+  });
+
+  const pickedIds = new Set(picked.map(q => q.id));
+  const remaining = shuffle(ALL_QUESTIONS.filter(q => !pickedIds.has(q.id)));
+  while (picked.length < 10 && remaining.length > 0) {
+    picked.push(remaining.shift());
+  }
+
+  return shuffle(picked);
+}
+
+function buildFullTest() {
+  return shuffle([...ALL_QUESTIONS]);
+}
+
+function randomizeOptions(q) {
+  if (q.type !== "mc") return null;
+  const indices = q.opts.map((_, i) => i);
+  const shuffled = shuffle(indices);
+  return {
+    opts: shuffled.map(i => q.opts[i]),
+    ans: shuffled.indexOf(q.ans)
+  };
+}
+
+// =============================================================
+// APP STATE
+// =============================================================
+let S = {
+  screen: "home",
+  quizMode: null,
+  questions: [],
+  optionMaps: [],
+  idx: 0,
+  score: 0,
+  answers: [],
+  answered: false,
+  fcIdx: 0,
+  fcFlipped: false,
+  studyIdx: 0
+};
+
+// =============================================================
+// RENDER ENGINE
+// =============================================================
+function render() {
+  const app = document.getElementById("app");
+  switch(S.screen) {
+    case "home":       app.innerHTML = renderHome(); break;
+    case "quiz":       app.innerHTML = renderQuiz(); break;
+    case "results":    app.innerHTML = renderResults(); break;
+    case "study":      app.innerHTML = renderStudy(); break;
+    case "flashcards": app.innerHTML = renderFlashcards(); break;
+  }
+  const fi = document.getElementById("fill-input");
+  if (fi) setTimeout(() => fi.focus(), 50);
+}
+
+// ---- HOME ----
+function renderHome() {
+  const prog = loadProgress();
+  const streak = getStreak(prog.practice);
+  const unlocked = streak >= STREAK_NEEDED || prog.unlocked;
+  if (unlocked && !prog.unlocked) { prog.unlocked = true; saveProgress(prog); }
+
+  const topicStats = computeTopicStats(prog.practice);
+
+  let practiceHistory = "";
+  if (prog.practice.length > 0) {
+    const recent = prog.practice.slice(-8).reverse();
+    practiceHistory = `
+      <h3>Practice History</h3>
+      <table class="history-table">
+        <tr><th>#</th><th>Score</th><th>Date</th></tr>
+        ${recent.map((a,i) => {
+          const pct = Math.round(a.score/a.total*100);
+          const cls = pct===100?"perfect":pct>=70?"good":"needs-work";
+          return `<tr><td>${prog.practice.length - i}</td>
+            <td><span class="score-pill ${cls}">${a.score}/${a.total} (${pct}%)</span></td>
+            <td>${a.date}</td></tr>`;
+        }).join("")}
+      </table>`;
+  }
+
+  let fullHistory = "";
+  if (prog.fullTest.length > 0) {
+    const recent = prog.fullTest.slice(-5).reverse();
+    fullHistory = `
+      <h3 class="mt-12">Full Test History</h3>
+      <table class="history-table">
+        <tr><th>#</th><th>Score</th><th>Date</th></tr>
+        ${recent.map((a,i) => {
+          const pct = Math.round(a.score/a.total*100);
+          const cls = pct===100?"perfect":pct>=70?"good":"needs-work";
+          return `<tr><td>${prog.fullTest.length - i}</td>
+            <td><span class="score-pill ${cls}">${a.score}/${a.total} (${pct}%)</span></td>
+            <td>${a.date}</td></tr>`;
+        }).join("")}
+      </table>`;
+  }
+
+  const streakDots = [];
+  const recentPractice = prog.practice.slice(-STREAK_NEEDED);
+  for (let i = 0; i < STREAK_NEEDED; i++) {
+    if (i < recentPractice.length) {
+      const perfect = recentPractice[i].score === recentPractice[i].total;
+      streakDots.push(`<div class="streak-dot ${perfect?"perfect":"fail"}">${perfect?"&#10003;":"&#10007;"}</div>`);
+    } else {
+      streakDots.push(`<div class="streak-dot empty">?</div>`);
+    }
+  }
+
+  const topicBars = topicStats.length > 0 ? `
+    <hr class="divider">
+    <h3>Topic Accuracy (All Practice)</h3>
+    ${topicStats.map(t => {
+      const cls = t.pct >= 80 ? "high" : t.pct >= 50 ? "med" : "low";
+      return `<div class="topic-bar-container">
+        <div class="topic-bar-label"><span>${t.topic}</span><span>${t.pct}%</span></div>
+        <div class="topic-bar-track"><div class="topic-bar-fill ${cls}" style="width:${t.pct}%"></div></div>
+      </div>`;
+    }).join("")}` : "";
+
+  return `
+    <div class="card card-center">
+      <div class="bolt-icon">&#9889;</div>
+      <h1>Electricity Science Review</h1>
+      <p class="subtitle">Practice until you master it, then take the full test!</p>
+
+      <hr class="divider">
+      <h2>Step 1: Practice Quiz (10 Qs)</h2>
+      <p class="subtitle">Get ${STREAK_NEEDED} perfect scores in a row to unlock the full test.</p>
+
+      <div class="streak-bar">${streakDots.join("")}</div>
+      <div class="streak-label">Streak: ${Math.min(streak, STREAK_NEEDED)}/${STREAK_NEEDED} perfect ${streak >= STREAK_NEEDED ? "&#127881; UNLOCKED!" : ""}</div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="startPractice()">Start Practice Quiz</button>
+      </div>
+
+      <hr class="divider">
+      <h2>Step 2: Full Test (${ALL_QUESTIONS.length} Qs)</h2>
+      ${unlocked ? `
+        <div class="unlocked-section">
+          <div style="font-size:2em;">&#127942;</div>
+          <p style="color:#1a5c3a;font-weight:600;">Full Test Unlocked!</p>
+          <button class="btn btn-success mt-12" onclick="startFull()">Take Full Test</button>
+        </div>
+      ` : `
+        <div class="locked-section">
+          <div class="lock-icon">&#128274;</div>
+          <p>Score 100% on <strong>${STREAK_NEEDED} practice quizzes in a row</strong> to unlock.</p>
+          <p style="margin-top:6px;"><strong>${Math.min(streak, STREAK_NEEDED)}/${STREAK_NEEDED}</strong> consecutive perfect scores so far.</p>
+        </div>
+      `}
+
+      ${topicBars}
+
+      <hr class="divider">
+      <h3>Study Tools</h3>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="goFlashcards()">Flashcards</button>
+        <button class="btn btn-outline" onclick="goStudy()">Study Notes</button>
+      </div>
+
+      ${practiceHistory}
+      ${fullHistory}
+
+      ${prog.practice.length > 0 || prog.fullTest.length > 0 ? `
+        <div class="btn-group mt-20">
+          <button class="btn btn-danger btn-sm" onclick="confirmReset()">Reset All Progress</button>
+        </div>
+      ` : ""}
+    </div>`;
+}
+
+function computeTopicStats(attempts) {
+  if (attempts.length === 0) return [];
+  const stats = {};
+  attempts.forEach(a => {
+    if (!a.details) return;
+    a.details.forEach(d => {
+      if (!stats[d.topic]) stats[d.topic] = {correct:0, total:0};
+      stats[d.topic].total++;
+      if (d.correct) stats[d.topic].correct++;
+    });
+  });
+  return Object.keys(stats).map(t => ({
+    topic: t,
+    pct: Math.round(stats[t].correct / stats[t].total * 100)
+  })).sort((a,b) => a.pct - b.pct);
+}
+
+// ---- START QUIZ ----
+function startPractice() {
+  const qs = buildPracticeQuiz();
+  startQuiz(qs, "practice");
+}
+function startFull() {
+  const qs = buildFullTest();
+  startQuiz(qs, "full");
+}
+function startQuiz(qs, mode) {
+  const optMaps = qs.map(q => randomizeOptions(q));
+  S = { ...S, screen:"quiz", quizMode:mode, questions:qs, optionMaps:optMaps, idx:0, score:0, answers:[], answered:false };
+  render();
+}
+
+// ---- QUIZ ----
+function renderQuiz() {
+  const q = S.questions[S.idx];
+  const progress = (S.idx / S.questions.length) * 100;
+  const typeLabels = {mc:"Multiple Choice", tf:"True or False", fill:"Fill in the Blank", match:"Matching"};
+  const modeLabel = S.quizMode === "practice" ? "Practice Quiz" : "Full Test";
+
+  let body = "";
+  switch(q.type) {
+    case "mc":    body = renderMC(q, S.idx); break;
+    case "tf":    body = renderTF(q); break;
+    case "fill":  body = renderFill(q); break;
+    case "match": body = renderMatch(q); break;
+  }
+
+  return `
+    <div>
+      <div class="progress-bar-container"><div class="progress-bar" style="width:${progress}%"></div></div>
+      <div class="quiz-header">
+        <span>${modeLabel} &mdash; Q${S.idx+1}/${S.questions.length}</span>
+        <span class="score-display">Score: ${S.score}/${S.idx}</span>
+      </div>
+      <div class="card">
+        <span class="question-category">${q.topic}</span>
+        <span class="question-type-badge">${typeLabels[q.type]}</span>
+        <div class="question-text">${q.q}</div>
+        ${body}
+        <div id="feedback"></div>
+        <div id="next-area"></div>
+      </div>
+    </div>`;
+}
+
+function renderMC(q, idx) {
+  const om = S.optionMaps[idx];
+  return `<div class="options">
+    ${om.opts.map((o,i) => `<button class="option-btn" data-i="${i}" onclick="answerMC(${i})">${o}</button>`).join("")}
+  </div>`;
+}
+function renderTF() {
+  return `<div class="tf-buttons">
+    <button class="tf-btn" data-v="true" onclick="answerTF(true)">True</button>
+    <button class="tf-btn" data-v="false" onclick="answerTF(false)">False</button>
+  </div>`;
+}
+function renderFill() {
+  return `<div class="fill-blank-area">
+    <input class="fill-input" id="fill-input" type="text" placeholder="Type your answer..." onkeydown="if(event.key==='Enter')answerFill()" autocomplete="off"/>
+    <button class="btn btn-primary" onclick="answerFill()">Check</button>
+  </div>`;
+}
+function renderMatch(q) {
+  const shuffledMatches = shuffle(q.pairs.map(p => p.match));
+  return `<div class="matching-area">
+    ${q.pairs.map((p,i) => `
+      <div class="match-row">
+        <div class="match-term">${p.term}</div>
+        <span class="match-arrow">&rarr;</span>
+        <select class="match-select" id="match-${i}">
+          <option value="">Choose...</option>
+          ${shuffledMatches.map(m => `<option value="${m}">${m}</option>`).join("")}
+        </select>
+      </div>
+    `).join("")}
+    <div style="text-align:center;margin-top:10px;">
+      <button class="btn btn-primary" onclick="answerMatch()">Check Answers</button>
+    </div>
+  </div>`;
+}
+
+// ---- ANSWER HANDLERS ----
+function answerMC(i) {
+  if (S.answered) return;
+  S.answered = true;
+  const q = S.questions[S.idx];
+  const om = S.optionMaps[S.idx];
+  const correct = i === om.ans;
+  if (correct) S.score++;
+  S.answers.push({topic:q.topic, question:q.q, correct, userAnswer:om.opts[i], correctAnswer:om.opts[om.ans]});
+
+  document.querySelectorAll(".option-btn").forEach((btn,bi) => {
+    btn.classList.add("disabled");
+    if (bi === om.ans) btn.classList.add("correct");
+    if (bi === i && !correct) btn.classList.add("incorrect");
+    if (bi === om.ans && !correct) btn.classList.add("show-correct");
+  });
+  showFeedback(correct, q.explain);
+}
+
+function answerTF(val) {
+  if (S.answered) return;
+  S.answered = true;
+  const q = S.questions[S.idx];
+  const correct = val === q.ans;
+  if (correct) S.score++;
+  S.answers.push({topic:q.topic, question:q.q, correct, userAnswer:val?"True":"False", correctAnswer:q.ans?"True":"False"});
+
+  document.querySelectorAll(".tf-btn").forEach(btn => {
+    btn.classList.add("disabled");
+    const bv = btn.dataset.v === "true";
+    if (bv === q.ans) btn.classList.add("correct");
+    if (bv === val && !correct) btn.classList.add("incorrect");
+    if (bv === q.ans && !correct) btn.classList.add("show-correct");
+  });
+  showFeedback(correct, q.explain);
+}
+
+function answerFill() {
+  if (S.answered) return;
+  const input = document.getElementById("fill-input");
+  const val = input.value.trim().toLowerCase();
+  if (!val) return;
+  S.answered = true;
+  const q = S.questions[S.idx];
+  const correct = q.accept.some(a => val === a.toLowerCase());
+  if (correct) S.score++;
+  S.answers.push({topic:q.topic, question:q.q, correct, userAnswer:input.value.trim(), correctAnswer:q.accept[0]});
+  input.classList.add(correct ? "correct" : "incorrect");
+  input.disabled = true;
+  showFeedback(correct, q.explain);
+}
+
+function answerMatch() {
+  if (S.answered) return;
+  const q = S.questions[S.idx];
+  let allFilled = true;
+  q.pairs.forEach((_,i) => { if (!document.getElementById(`match-${i}`).value) allFilled = false; });
+  if (!allFilled) return;
+
+  S.answered = true;
+  let allCorrect = true;
+  q.pairs.forEach((p,i) => {
+    const sel = document.getElementById(`match-${i}`);
+    sel.disabled = true;
+    if (sel.value === p.match) sel.classList.add("correct");
+    else { sel.classList.add("incorrect"); allCorrect = false; }
+  });
+  if (allCorrect) S.score++;
+  S.answers.push({topic:q.topic, question:q.q, correct:allCorrect, userAnswer:"(matching)", correctAnswer:"All matched"});
+  showFeedback(allCorrect, q.explain);
+}
+
+function showFeedback(correct, explain) {
+  document.getElementById("feedback").innerHTML = `
+    <div class="feedback ${correct?"correct-fb":"incorrect-fb"}">
+      <strong>${correct?"Correct!":"Not quite!"}</strong> ${explain}
+    </div>`;
+  const isLast = S.idx >= S.questions.length - 1;
+  document.getElementById("next-area").innerHTML = `
+    <button class="btn ${isLast?"btn-success":"btn-primary"} btn-full mt-12" onclick="${isLast?"finishQuiz()":"nextQ()"}">
+      ${isLast?"See Results":"Next Question &rarr;"}
+    </button>`;
+  if (correct) miniConfetti();
+}
+
+function nextQ() {
+  S.idx++;
+  S.answered = false;
+  render();
+}
+
+// ---- RESULTS ----
+function finishQuiz() {
+  const prog = loadProgress();
+  const attempt = {
+    score: S.score,
+    total: S.questions.length,
+    date: new Date().toLocaleDateString("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),
+    details: S.answers.map(a => ({topic:a.topic, correct:a.correct}))
+  };
+  if (S.quizMode === "practice") prog.practice.push(attempt);
+  else prog.fullTest.push(attempt);
+
+  const streak = getStreak(prog.practice);
+  if (streak >= STREAK_NEEDED) prog.unlocked = true;
+  saveProgress(prog);
+
+  S.screen = "results";
+  render();
+  if (S.score / S.questions.length >= 0.7) launchConfetti();
+}
+
+function renderResults() {
+  const pct = Math.round(S.score / S.questions.length * 100);
+  const prog = loadProgress();
+  const streak = getStreak(prog.practice);
+  const isPractice = S.quizMode === "practice";
+  const isPerfect = pct === 100;
+
+  let msg = "";
+  if (isPerfect) msg = "PERFECT SCORE! Amazing!";
+  else if (pct >= 80) msg = "So close to perfect! Review what you missed.";
+  else if (pct >= 60) msg = "Good effort! Keep practicing the ones you missed.";
+  else msg = "Keep studying! Try the flashcards and notes, then quiz again.";
+
+  let streakMsg = "";
+  if (isPractice) {
+    if (isPerfect && streak >= STREAK_NEEDED) {
+      streakMsg = `<div class="unlocked-section mt-12">
+        <div style="font-size:2em;">&#127942;</div>
+        <p style="color:#1a5c3a;font-weight:700;">Full Test Unlocked! ${streak} perfect in a row!</p>
+      </div>`;
+    } else if (isPerfect) {
+      streakMsg = `<div style="background:#e8fdf0;border-radius:12px;padding:14px;margin-top:12px;color:#1a5c3a;">
+        <strong>Streak: ${streak}/${STREAK_NEEDED}</strong> — ${STREAK_NEEDED - streak} more perfect score${STREAK_NEEDED-streak===1?"":"s"} to unlock the full test!
+      </div>`;
+    } else {
+      streakMsg = `<div style="background:#fde8eb;border-radius:12px;padding:14px;margin-top:12px;color:#8b1a2b;">
+        <strong>Streak reset to 0.</strong> You need ${STREAK_NEEDED} perfect scores in a row. Keep going!
+      </div>`;
+    }
+  }
+
+  const missed = S.answers.filter(a => !a.correct);
+
+  return `
+    <div class="card card-center">
+      <h1>${pct >= 80 ? "Fantastic!" : pct >= 60 ? "Good Job!" : "Keep Going!"}</h1>
+      ${renderRing(pct)}
+      <div class="score-big">${S.score}/${S.questions.length}</div>
+      <div class="score-message">${pct}% &mdash; ${msg}</div>
+      ${streakMsg}
+
+      ${missed.length > 0 ? `
+        <hr class="divider">
+        <div style="text-align:left;">
+          <h3>Questions to Review (${missed.length}):</h3>
+          ${missed.map(a => `
+            <div class="result-item was-incorrect">
+              <span class="r-icon">&#10007;</span>
+              <div class="r-detail">
+                ${a.question}
+                <span class="correct-ans">Your answer: ${a.userAnswer} &mdash; Correct: ${a.correctAnswer}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : `
+        <hr class="divider">
+        <p style="color:#1a5c3a;font-weight:600;">You got every single question right!</p>
+      `}
+
+      <div class="btn-group mt-20">
+        ${isPractice ? `<button class="btn btn-primary" onclick="startPractice()">New Practice Quiz</button>` : ""}
+        ${!isPractice ? `<button class="btn btn-primary" onclick="startFull()">Retry Full Test</button>` : ""}
+        ${missed.length > 0 ? `<button class="btn btn-secondary" onclick="retryMissed()">Retry Missed Only</button>` : ""}
+        <button class="btn btn-outline" onclick="goHome()">Back to Home</button>
+      </div>
+    </div>`;
+}
+
+function renderRing(pct) {
+  const r = 50, circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  const color = pct === 100 ? "#43e97b" : pct >= 70 ? "#667eea" : "#f5576c";
+  return `<div class="ring-container">
+    <svg width="120" height="120">
+      <circle class="ring-bg" cx="60" cy="60" r="${r}"/>
+      <circle class="ring-fill" cx="60" cy="60" r="${r}"
+        stroke="${color}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+    </svg>
+    <div class="ring-text">${pct}%</div>
+  </div>`;
+}
+
+function retryMissed() {
+  const missed = S.answers.filter(a => !a.correct).map(a => a.question);
+  const qs = shuffle(ALL_QUESTIONS.filter(q => missed.includes(q.q)));
+  if (qs.length === 0) return;
+  startQuiz(qs, S.quizMode);
+}
+
+// ---- NAVIGATION ----
+function goHome() { S.screen = "home"; render(); }
+
+// ---- FLASHCARDS ----
+function goFlashcards() { S = {...S, screen:"flashcards", fcIdx:0, fcFlipped:false}; render(); }
+function renderFlashcards() {
+  const fc = FLASHCARDS[S.fcIdx];
+  return `<div>
+    <div class="nav-row">
+      <button class="btn btn-outline btn-sm" onclick="goHome()">&larr; Home</button>
+      <span>Card ${S.fcIdx+1} / ${FLASHCARDS.length}</span>
+      <span></span>
+    </div>
+    <div class="flashcard" onclick="flipFC()">
+      <div class="card-label">${S.fcFlipped?"ANSWER":"QUESTION"}</div>
+      <div class="card-content">${S.fcFlipped?fc.back:fc.front}</div>
+      <div class="tap-hint">Click to ${S.fcFlipped?"see question":"reveal answer"}</div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-outline" ${S.fcIdx===0?"disabled":""} onclick="prevFC()">&larr; Previous</button>
+      <button class="btn btn-primary" ${S.fcIdx===FLASHCARDS.length-1?"disabled":""} onclick="nextFC()">Next &rarr;</button>
+    </div>
+  </div>`;
+}
+function flipFC() { S.fcFlipped = !S.fcFlipped; render(); }
+function nextFC() { if (S.fcIdx < FLASHCARDS.length-1) { S.fcIdx++; S.fcFlipped=false; render(); } }
+function prevFC() { if (S.fcIdx > 0) { S.fcIdx--; S.fcFlipped=false; render(); } }
+
+// ---- STUDY ----
+function goStudy() { S = {...S, screen:"study", studyIdx:0}; render(); }
+function renderStudy() {
+  const sec = STUDY_SECTIONS[S.studyIdx];
+  return `<div>
+    <div class="nav-row">
+      <button class="btn btn-outline btn-sm" onclick="goHome()">&larr; Home</button>
+      <span>Section ${S.studyIdx+1} / ${STUDY_SECTIONS.length}</span>
+      <span></span>
+    </div>
+    <div class="card study-card">
+      <h2>${sec.title}</h2>
+      ${sec.html}
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-outline" ${S.studyIdx===0?"disabled":""} onclick="prevStudy()">&larr; Previous</button>
+      <button class="btn btn-primary" ${S.studyIdx===STUDY_SECTIONS.length-1?"disabled":""} onclick="nextStudy()">Next &rarr;</button>
+    </div>
+  </div>`;
+}
+function prevStudy() { if (S.studyIdx>0) { S.studyIdx--; render(); } }
+function nextStudy() { if (S.studyIdx<STUDY_SECTIONS.length-1) { S.studyIdx++; render(); } }
+
+// ---- RESET ----
+function confirmReset() {
+  if (confirm("Are you sure you want to reset ALL progress? This cannot be undone.")) {
+    clearProgress();
+    goHome();
+  }
+}
+
+// ---- CONFETTI ----
+function launchConfetti() {
+  const c = document.getElementById("confetti-canvas"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const ps = [], cols = ["#667eea","#764ba2","#f093fb","#f5576c","#43e97b","#38f9d7","#ffd700"];
+  for (let i=0;i<150;i++) ps.push({
+    x:Math.random()*c.width, y:Math.random()*c.height-c.height,
+    w:Math.random()*10+5, h:Math.random()*6+3,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    vy:Math.random()*3+2, vx:(Math.random()-0.5)*2,
+    rot:Math.random()*360, rv:(Math.random()-0.5)*8
+  });
+  let f=0;
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      p.y+=p.vy;p.x+=p.vx;p.rot+=p.rv;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+    });
+    if(++f<180)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+function miniConfetti() {
+  const c = document.getElementById("confetti-canvas"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const ps = [], cols = ["#43e97b","#38f9d7","#ffd700","#667eea"];
+  for (let i=0;i<25;i++) ps.push({
+    x:c.width/2+(Math.random()-0.5)*200, y:c.height/2,
+    w:Math.random()*8+3, h:Math.random()*5+2,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    vy:-(Math.random()*6+2), vx:(Math.random()-0.5)*6,
+    rot:Math.random()*360, rv:(Math.random()-0.5)*10, g:0.12
+  });
+  let f=0;
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      p.vy+=p.g;p.y+=p.vy;p.x+=p.vx;p.rot+=p.rv;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(0,1-f/60);
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+    });
+    if(++f<60)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+// INIT
+render();
+</script>
+</body>
+</html>
